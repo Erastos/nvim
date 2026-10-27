@@ -81,6 +81,7 @@ return {
         "ansiblels",
         "yamlls",
         "rust_analyzer",
+        "elixirls",
       })
     end
 
