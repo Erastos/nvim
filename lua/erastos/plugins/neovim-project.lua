@@ -1,5 +1,5 @@
 return {
-  "coffebar/neovim-project",
+  "Erastos/neovim-project",
   lazy = false,
   priority = 100,
   opts = {
