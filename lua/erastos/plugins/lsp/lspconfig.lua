@@ -70,6 +70,21 @@ return {
       },
     })
 
+    -- Keep language-specific workspaces (including nested packages) ahead
+    -- of the project fallback. Servers with custom root callbacks opt out.
+    local roots = require("erastos.custom.project.roots")
+    for _, name in ipairs({ "pyright", "yamlls", "ansiblels", "terraformls" }) do
+      local server = vim.lsp.config[name]
+      if server and not server.root_dir then
+        local markers = server.root_markers
+        vim.lsp.config(name, {
+          root_dir = function(buf, on_dir)
+            on_dir((markers and vim.fs.root(buf, markers)) or roots.for_buffer(buf))
+          end,
+        })
+      end
+    end
+
     -- On NixOS, mason-lspconfig won't run, so enable servers manually
     if vim.g.is_nixos then
       vim.lsp.enable({

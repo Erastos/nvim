@@ -18,10 +18,13 @@ map("n", "<leader>tp", "<cmd>tabprevious<CR>", { desc = "Prev tab" })
 map("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Current buffer in new tab" })
 
 -- Buffer navigation
-map("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
-map("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
-map("n", "<leader>bp", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
-map("n", "<leader>bn", "<cmd>bnext<CR>", { desc = "Next buffer" })
+local project = require("erastos.custom.project")
+for _, key in ipairs({ "<S-h>", "<leader>bp" }) do
+  map("n", key, function() project.cycle(-1) end, { desc = "Prev project buffer" })
+end
+for _, key in ipairs({ "<S-l>", "<leader>bn" }) do
+  map("n", key, function() project.cycle(1) end, { desc = "Next project buffer" })
+end
 
 -- Cursor centering when scrolling
 map("n", "<C-d>", "<C-d>zz")
